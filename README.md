@@ -14,7 +14,7 @@
 | 2. 사실 확인 | 수의과 병원·대학·학술지 자료로 이유 4가지와 연구 숫자를 확인해요 | `facts.md` |
 | 3. 원고 | 8장 구성 규칙에 맞춰 문장을 써요 | `episode.js` |
 | 4. 이미지 | HTML 템플릿을 헤드리스 Chrome으로 렌더링하고 자동 검수해요 | `out/01~08.png`, `out/preview.png` |
-| 5. 캡션 | 정해진 형식으로 캡션과 해시태그를 써요 | `caption.txt` |
+| 5. 캡션 | 이유 4줄·연구 1줄·병원 1줄로 짧은 캡션을 써요 | `caption.txt` |
 | 6. 기록 | 편 기록표에 새 편을 「제작 중」으로 추가하고 이미지를 보여 줘요 | `episodes.md` 갱신 |
 
 **하지 않는 일**: 인터넷에서 사진 받아 오기, 인스타그램 업로드. 사진 자리는 비워 두고 필요한 포즈만 적어 둬요.
@@ -68,17 +68,17 @@ cd marketing/mungmung/template
 
 | 파일 | 역할 |
 | --- | --- |
-| `~/.claude/skills/mungmung-next/SKILL.md` | 「멍멍 다음편」 스킬 (전역): 주제 → 사실 확인 → 원고 → 카드 PNG → 캡션 → 기록 → 보고 |
-| `~/.claude/agents/mungmung-topic.md` | 주제 뽑기 서브에이전트 (전역): 지난 편과 겹치지 않는 주제 5개 제안 |
+| `.claude/skills/mungmung-next/SKILL.md` | 「멍멍 다음편」 스킬: 주제 → 사실 확인 → 원고 → 카드 PNG → 캡션 → 기록 → 보고 |
+| `.claude/agents/mungmung-topic.md` | 주제 뽑기 서브에이전트: 지난 편과 겹치지 않는 주제 5개 제안 |
 | `marketing/mungmung/episodes.md` | 편 기록표 (겹침 판단 기준) |
 | `marketing/mungmung/template/card.html` | 8장 카드 HTML 템플릿 (데이터는 `episode.js`에서 읽음) |
 | `marketing/mungmung/template/render.sh` | 헤드리스 Chrome으로 PNG 생성 |
 | `marketing/mungmung/template/qa.sh` | 본문 폭 80% 미만·넘침, 제목 자동 축소 검사 |
 | `marketing/mungmung/template/preview.sh` | 8장 미리보기 한 장 생성 |
 | `marketing/mungmung/template/example-05/episode.js` | 5편 원고 예시 (새 편을 만들 때 복사해서 씀) |
-| `marketing/mungmung/episodes/<번호>/` | 편별 작업 폴더 |
+| `marketing/mungmung/episodes/<번호>/` | 편별 작업 폴더 (저장소에는 없고, 새 편을 만들 때 생겨요) |
 
-스킬과 서브에이전트는 전역 폴더(`~/.claude/`)에 있어서 어느 폴더에서 연 세션이든 쓸 수 있어요. `marketing/mungmung/` 아래 파일은 작업 폴더에 있어요.
+설치하면 스킬과 서브에이전트는 전역 폴더(`~/.claude/`)에 들어가서 어느 폴더에서 연 세션이든 쓸 수 있어요. `marketing/mungmung/`은 `~/claude/marketing/mungmung/`에 둬요.
 
 ---
 
@@ -101,7 +101,8 @@ cd marketing/mungmung/template
 
 ### 문구
 
-- 카드 문장 끝 마침표는 모두 빼요. 캡션은 마침표를 유지해요
+- 카드와 캡션 모두 문장 끝 마침표를 빼요
+- 캡션은 짧게: 이유 4줄, 연구 1줄, 병원 안내 1줄, 댓글 질문, 팔로우 문구, 사진 출처 (참고 문헌·해시태그 없음)
 - 본문은 한 줄에 한 문장, 가로폭의 80~90%를 채워요
 - 근거 수준에 맞춰 「~라는 연구가 있어요」, 「~라는 설명이에요」로 써요. 속설은 쓰지 않아요
 - 연구 숫자는 원문(초록 이상)과 대조한 것만 써요. 보도자료에만 있는 숫자는 쓰지 않아요
@@ -135,6 +136,27 @@ cd marketing/mungmung/template
 1. **강아지는 왜 / 온몸을 부르르 털까?** — 12월 목욕·눈과 어울림 (Dickerson et al., *J. R. Soc. Interface*, 2012 · 숫자 원문 대조 필요)
 2. **산책길에 강아지는 / 왜 풀을 뜯어 먹을까?** (Sueda et al., *Applied Animal Behaviour Science*, 2008)
 3. **강아지는 왜 / 자기 꼬리를 쫓을까?** (Tiira et al., *PLoS ONE*, 2012)
+
+---
+
+## 📦 설치
+
+저장소 파일을 아래 위치에 복사해요.
+
+| 저장소 경로 | 복사할 위치 |
+| --- | --- |
+| `.claude/skills/mungmung-next/` | `~/.claude/skills/mungmung-next/` |
+| `.claude/agents/mungmung-topic.md` | `~/.claude/agents/mungmung-topic.md` |
+| `marketing/mungmung/` | `~/claude/marketing/mungmung/` |
+
+웹에서 받은 스크립트는 실행 권한이 빠져 있을 수 있어요. 한 번만 실행 권한을 주세요.
+
+```bash
+chmod +x ~/claude/marketing/mungmung/template/*.sh
+```
+
+- 주제 뽑기 서브에이전트는 Notion 커넥터(`notion-search`, `notion-fetch`)를 써요. 연결한 Notion의 도구 이름이 다르면 `mungmung-topic.md`의 `tools` 줄을 맞춰 주세요.
+- 지난 편 완성본은 `~/Documents/insta_content/#번호/`에서 읽어요 (표지 `01.png`, 캡션 `caption.txt`).
 
 ---
 
