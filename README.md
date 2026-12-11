@@ -25,7 +25,7 @@
 
 ### 다음 편 만들기
 
-Claude Code에서 이렇게 말하면 처음부터 끝까지 진행해요.
+어느 폴더에서 연 Claude Code 세션이든 이렇게 말하면 처음부터 끝까지 진행해요.
 
 ```
 멍멍 다음편
@@ -68,8 +68,8 @@ cd marketing/mungmung/template
 
 | 파일 | 역할 |
 | --- | --- |
-| `.claude/skills/mungmung-next/SKILL.md` | 「멍멍 다음편」 스킬: 주제 → 사실 확인 → 원고 → 카드 PNG → 캡션 → 기록 → 보고 |
-| `.claude/agents/mungmung-topic.md` | 주제 뽑기 서브에이전트: 지난 편과 겹치지 않는 주제 5개 제안 |
+| `~/.claude/skills/mungmung-next/SKILL.md` | 「멍멍 다음편」 스킬 (전역): 주제 → 사실 확인 → 원고 → 카드 PNG → 캡션 → 기록 → 보고 |
+| `~/.claude/agents/mungmung-topic.md` | 주제 뽑기 서브에이전트 (전역): 지난 편과 겹치지 않는 주제 5개 제안 |
 | `marketing/mungmung/episodes.md` | 편 기록표 (겹침 판단 기준) |
 | `marketing/mungmung/template/card.html` | 8장 카드 HTML 템플릿 (데이터는 `episode.js`에서 읽음) |
 | `marketing/mungmung/template/render.sh` | 헤드리스 Chrome으로 PNG 생성 |
@@ -77,6 +77,8 @@ cd marketing/mungmung/template
 | `marketing/mungmung/template/preview.sh` | 8장 미리보기 한 장 생성 |
 | `marketing/mungmung/template/example-05/episode.js` | 5편 원고 예시 (새 편을 만들 때 복사해서 씀) |
 | `marketing/mungmung/episodes/<번호>/` | 편별 작업 폴더 |
+
+스킬과 서브에이전트는 전역 폴더(`~/.claude/`)에 있어서 어느 폴더에서 연 세션이든 쓸 수 있어요. `marketing/mungmung/` 아래 파일은 작업 폴더에 있어요.
 
 ---
 
