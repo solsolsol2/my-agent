@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>멍멍 행동 사전 카드</title>
+<!-- 사용: card.html?ep=../episodes/06/episode.js&n=1  (n 없으면 8장 미리보기) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&display=swap">
+<style>
+  @font-face { font-family: "Pretendard"; src: local("Pretendard Variable"), local("PretendardVariable"),
+    url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2");
+    font-weight: 100 900; }
+  :root { --accent: #FF8A66; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Pretendard", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  body.single { background: transparent; }
+
+  .card { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #6b6b6b; }
+  .photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .photo.empty { background: linear-gradient(160deg, #9a948c, #5e5a55); }
+  .photo.empty::after { content: "사진 자리" attr(data-hint); position: absolute; top: 300px; left: 0; right: 0;
+    text-align: center; font-size: 34px; font-weight: 600; color: rgba(255,255,255,.55); padding: 0 120px; line-height: 1.5; }
+  .grad { position: absolute; inset: 0; }
+  .grad.light { background:
+      linear-gradient(to bottom, rgba(0,0,0,.28) 0px, rgba(0,0,0,0) 200px),
+      linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.45) 62%, rgba(0,0,0,.78) 82%, rgba(0,0,0,.86) 100%); }
+  .grad.dark { background:
+      linear-gradient(to bottom, rgba(0,0,0,.28) 0px, rgba(0,0,0,0) 200px),
+      linear-gradient(to bottom, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.82) 68%, rgba(0,0,0,.9) 100%); }
+
+  .top { position: absolute; top: 64px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font-size: 28px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.3); }
+
+  .text { position: absolute; left: 76px; right: 76px; }
+  .label { position: absolute; bottom: calc(100% + 18px); font-size: 34px; font-weight: 700; color: var(--accent); }
+  .title { font-size: 84px; font-weight: 800; line-height: 1.2; letter-spacing: -1.5px; white-space: nowrap; }
+  .cover .title { font-size: 96px; white-space: normal; line-height: 1.24; letter-spacing: -2px; }
+  .sub { margin-top: 30px; font-size: 32px; font-weight: 500; color: rgba(255,255,255,.88); }
+  .body { margin-top: 29px; font-size: 32px; font-weight: 500; line-height: 1.55; color: rgba(255,255,255,.92); }
+  .body p { white-space: nowrap; }
+
+  .memo { position: absolute; font-family: "Gamja Flower", cursive; font-size: 44px; color: #fff5c2;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+
+  .stats { display: flex; gap: 22px; margin-top: 27px; }
+  .research .body { margin-top: 19px; }
+  .stat { flex: 1; border-radius: 26px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.22);
+    padding: 26px 10px 24px; text-align: center; }
+  .stat b { font-size: 64px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+  .stat i { font-style: normal; font-size: 30px; font-weight: 700; margin-left: 4px; }
+  .stat span { display: block; margin-top: 6px; font-size: 24px; font-weight: 500; color: rgba(255,255,255,.85); }
+  .src { margin-top: 26px; font-size: 22px; color: rgba(255,255,255,.55); }
+
+  .checks { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .check { display: flex; align-items: center; gap: 22px; border-radius: 22px; background: rgba(255,255,255,.1);
+    border: 1.5px solid rgba(255,255,255,.2); padding: 12px 24px; font-size: 30px; font-weight: 600; white-space: nowrap; }
+  .check em { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-style: normal; font-size: 24px; font-weight: 800; display: grid; place-items: center; }
+  .note { margin-top: 23px; font-size: 30px; font-weight: 500; line-height: 1.6; color: rgba(255,255,255,.88); white-space: nowrap; }
+  .warn { color: var(--accent); font-weight: 600; }
+
+  .btns { display: flex; gap: 16px; margin-top: 30px; }
+  .btn { display: flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px;
+    background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.3); font-size: 28px; font-weight: 600; }
+  .btn svg { width: 28px; height: 28px; fill: var(--accent); }
+  .follow { margin-top: 26px; font-size: 26px; font-weight: 500; color: rgba(255,255,255,.85); }
+
+  /* 미리보기 */
+  .grid { display: grid; grid-template-columns: repeat(4, 270px); gap: 18px; padding: 24px; }
+  .grid .wrap { width: 270px; height: 337.5px; overflow: hidden; border-radius: 8px; }
+  .grid .card { transform: scale(.25); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const epPath = q.get("ep");
+  if (!epPath) document.write("<p style='padding:40px'>?ep=에피소드 경로 를 붙여 주세요</p>");
+  else document.write('<script src="' + epPath + '"><\/script>');
+</script>
+<script>
+(function () {
+  const EP = window.EPISODE; if (!EP) return;
+  const base = epPath.replace(/[^/]*$/, "");
+  document.documentElement.style.setProperty("--accent", EP.accent || "#FF8A66");
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const lines = arr => (arr || []).map(l => `<p>${esc(l)}</p>`).join("");
+  const share = '<svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>';
+  const save = '<svg viewBox="0 0 24 24"><path d="M6 2h12v20l-6-4-6 4z"/></svg>';
+
+  function photo(c) {
+    const p = c.photo ? `background-image:url('${base + c.photo}');background-position:${c.pos || "center"}` : "";
+    return `<div class="photo ${c.photo ? "" : "empty"}" style="${p}" data-hint="${esc(c.photoHint ? " · " + c.photoHint : "")}"></div>`;
+  }
+  function card(c, i) {
+    const n = i + 1, dark = c.type === "research" || c.type === "check";
+    const top = (dark ? 752 : 880) - (c.type === "cover" ? 14 : 13); // 제목 글자 윗선이 880/752에 오도록
+    let inner = "";
+    if (c.type === "cover") {
+      inner = `<div class="text" style="top:${top}px"><div class="label">${esc(EP.series)} #${EP.no}</div>
+        <div class="title">${esc(c.title[0])}<br>${esc(c.title[1])}</div><div class="sub">${esc(c.sub)}</div></div>`;
+      if (c.memo) inner += `<div class="memo" style="${c.memoPos || "top:240px;right:110px"}">${esc(c.memo)}</div>`;
+    } else if (c.type === "reason") {
+      inner = `<div class="text" style="top:${top}px"><div class="label">${esc(c.label)}</div>
+        <div class="title">“${esc(c.title)}”</div><div class="body">${lines(c.body)}</div></div>`;
+    } else if (c.type === "research") {
+      inner = `<div class="text" style="top:${top}px"><div class="label">연구 살펴보기</div>
+        <div class="title">${esc(c.title)}</div>
+        <div class="stats">${c.stats.map(s => `<div class="stat"><b>${esc(s.num)}</b><i>${esc(s.unit)}</i><span>${esc(s.desc)}</span></div>`).join("")}</div>
+        <div class="body">${lines(c.body)}</div><div class="src">${esc(c.source)}</div></div>`;
+    } else if (c.type === "check") {
+      inner = `<div class="text" style="top:${top}px"><div class="label">CHECK</div>
+        <div class="title">${esc(c.title)}</div>
+        <div class="checks">${c.items.map((t, k) => `<div class="check"><em>${k + 1}</em>${esc(t)}</div>`).join("")}</div>
+        <div class="note">${esc(c.note)}<br><span class="warn">${esc(c.warn)}</span></div></div>`;
+    } else if (c.type === "end") {
+      inner = `<div class="text" style="top:${top}px"><div class="label">오늘의 결론</div>
+        <div class="title">${esc(c.title)}</div><div class="sub">${esc(c.sub)}</div>
+        <div class="btns"><div class="btn">${share}견주에게 공유하기</div><div class="btn">${save}저장하고 다시 보기</div></div>
+        <div class="follow">${esc(c.follow || "더 많은 강아지 상식이 궁금하다면 팔로우")}</div></div>`;
+    }
+    return `<div class="card ${c.type}">${photo(c)}<div class="grad ${dark ? "dark" : "light"}"></div>
+      <div class="top"><span><span style="font-family:'Apple Color Emoji'">🐾</span> ${esc(EP.series)}</span><span>${n}/8</span></div>${inner}</div>`;
+  }
+
+  const only = parseInt(q.get("n"), 10);
+  if (only) { document.body.className = "single"; document.write(card(EP.cards[only - 1], only - 1)); }
+  else document.write(`<div class="grid">${EP.cards.map((c, i) => `<div class="wrap">${card(c, i)}</div>`).join("")}</div>`);
+})();
+</script>
+</body>
+</html>
+<script>
+// 검수: ?qa=1 이면 장별로 한 줄 넘침·본문 폭(80~90%)을 qa 블록에 적는다
+// 장 제목이 928px보다 길면 글자 크기를 줄여 한 줄을 유지한다 (템플릿 규칙)
+addEventListener("load", () => document.fonts.ready.then(() => document.querySelectorAll(".card:not(.cover) .title").forEach(el => {
+  const r = document.createRange(); r.selectNodeContents(el); const s = el.closest(".card").getBoundingClientRect().width / 1080;
+  const w = r.getBoundingClientRect().width / s; if (w > 928) { el.style.fontSize = Math.floor(84 * 928 / w) + "px"; el.dataset.shrunk = Math.floor(84 * 928 / w); }
+})));
+if (new URLSearchParams(location.search).get("qa")) addEventListener("load", () => document.fonts.ready.then(() => new Promise(r => setTimeout(r, 50))).then(() => {
+  const W = 928, out = [];
+  document.querySelectorAll(".card").forEach((card, i) => {
+    const n = i + 1;
+    card.querySelectorAll(".check, .note, .sub").forEach(el => {
+      const w = el.scrollWidth; if (w > W + 1) out.push(`${n}장 넘침 ${el.className}: ${w}px > ${W}px — ${el.textContent.trim().slice(0, 30)}`);
+      if (el.classList.contains("title") && !card.classList.contains("cover")) {
+        const r = document.createRange(); r.selectNodeContents(el); const tw = r.getBoundingClientRect().width / (card.getBoundingClientRect().width / 1080);
+        if (el.dataset.shrunk) out.push(`${n}장 제목 길어서 ${el.dataset.shrunk}px로 줄임 (84px 기준) — 더 짧은 제목도 고려`);
+      }
+    });
+    const t = card.querySelector(".title[data-shrunk]"); if (t) out.push(`${n}장 제목이 길어 ${t.dataset.shrunk}px로 줄임 (기본 84px) — 더 짧은 제목도 고려`);
+    card.querySelectorAll(".body p").forEach(p => {
+      const r = document.createRange(); r.selectNodeContents(p);
+      const w = r.getBoundingClientRect().width / (card.getBoundingClientRect().width / 1080), pct = Math.round(w / W * 100);
+      if (pct < 80 || pct > 100) out.push(`${n}장 본문 ${pct}% (${pct > 100 ? "넘침" : "80% 미만"}): ${p.textContent}`);
+    });
+  });
+  const pre = document.createElement("pre"); pre.id = "qa"; pre.textContent = out.length ? out.join("\n") : "OK"; document.body.append(pre);
+}));
+</script>
